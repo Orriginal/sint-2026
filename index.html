@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bericht van Digi-Piet</title>
+<script>
+  /* ============================================================
+     HIER DE VIDEO-LINK ZETTEN (tussen de aanhalingstekens).
+     Leeg laten = wachtscherm "Digi-Piet is nog aan het monteren".
+     Aanpassen kan altijd; de QR-code op de kaart blijft hetzelfde.
+     ============================================================ */
+  const VIDEO = "";
+
+  if (VIDEO) location.replace(VIDEO);
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --rood: #A3122A; --rood-d: #7E0C1F; --goud: #D9A53A; --goud-l: #F3D58A; --creme: #FFF8EC; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--rood); color: var(--creme); font-family: Inter, Arial, sans-serif;
+         display: grid; place-items: center; min-height: 100vh; padding: 24px 16px; text-align: center;
+         background-image: radial-gradient(circle at 6px 6px, rgba(243,213,138,.2) 2px, transparent 2.5px); background-size: 28px 28px; }
+  .doos { max-width: 420px; }
+  .badge { display: inline-block; background: var(--goud); color: var(--rood-d); font-weight: 800; font-size: 12px;
+           letter-spacing: 3px; padding: 6px 14px; border-radius: 99px; }
+  h1 { font-family: Fraunces, Georgia, serif; font-weight: 900; font-size: 44px; line-height: 1.05; margin: 18px 0 10px; }
+  h1 span { color: var(--goud-l); }
+  p { font-size: 18px; line-height: 1.5; margin: 0 0 14px; }
+  .knop { display: inline-block; margin-top: 8px; background: var(--creme); color: var(--rood-d); font-weight: 800;
+          text-decoration: none; padding: 14px 24px; border-radius: 12px; font-size: 18px; }
+  .klein { font-size: 14px; opacity: .8; }
+</style>
+</head>
+<body>
+  <main class="doos">
+    <span class="badge">DIGI-PIET</span>
+    <h1>Hé <span>Anique!</span></h1>
+    <div id="bezig">
+      <p>Digi-Piet is het bericht van de Sint nog aan het monteren&hellip;</p>
+      <p class="klein">Probeer het straks nog eens, de kaart blijft gewoon werken.</p>
+    </div>
+    <div id="klaar" hidden>
+      <p>Het bericht van de Sint staat klaar! Geluid aan en iedereen erbij.</p>
+      <a class="knop" id="link" href="#">&#9654; Bekijk het bericht</a>
+    </div>
+  </main>
+  <script>
+    if (VIDEO) {
+      document.getElementById('bezig').hidden = true;
+      document.getElementById('klaar').hidden = false;
+      document.getElementById('link').href = VIDEO;
+    }
+  </script>
+</body>
+</html>
