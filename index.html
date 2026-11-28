@@ -65,7 +65,7 @@
         <video id="film" playsinline preload="metadata" controlslist="nodownload"></video>
         <button class="start" id="start" type="button" aria-label="Afspelen met geluid">
           <span class="rondje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z" fill="#7E0C1F"/></svg></span>
-          <span class="label">Afspelen (geluid aan)</span>
+          <span class="label">Tik om te starten (geluid aan)</span>
         </button>
       </div>
       <p class="tip">Tip: met de AirPlay- of cast-knop in de speler zet je 'm op de tv.</p>
@@ -80,13 +80,34 @@
       v.src = VIDEO + q;
       if (POSTER) v.poster = POSTER + '?' + VERSIE;
       const start = document.getElementById('start');
+
+      // Schermvullend starten. Mag alleen binnen de tik zelf, dus alles synchroon in de klik-handler.
+      function volledigScherm() {
+        if (v.webkitEnterFullscreen && !document.fullscreenEnabled) {   // iPhone (Safari/Chrome op iOS)
+          try { v.webkitEnterFullscreen(); } catch (e) {}
+          return;
+        }
+        const req = v.requestFullscreen || v.webkitRequestFullscreen;    // Android / desktop
+        if (req) {
+          Promise.resolve(req.call(v)).then(() => {
+            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+          }).catch(() => {});
+        }
+      }
+
       start.addEventListener('click', () => {
         start.hidden = true;
         v.controls = true;
         v.muted = false;
-        v.play().catch(() => { v.controls = true; });
+        v.play().catch(() => {});
+        volledigScherm();
       });
-      v.addEventListener('ended', () => { v.controls = true; });
+
+      v.addEventListener('ended', () => {
+        v.controls = true;
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
+      });
     } else {
       document.getElementById('bezig').hidden = false;
     }
